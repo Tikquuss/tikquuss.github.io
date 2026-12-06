@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import Giscus from '../components/Giscus.astro';
 import PublicationAuthors from '../components/PublicationAuthors.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { withBase } from '../lib/site';
 
 interface AuthorContributions {
@@ -40,7 +41,12 @@ const year = new Date(date).getFullYear();
 ---
 
 <BaseLayout title={title} description={description ?? title} hideNav>
-  <a href={withBase('/publications')} class="back-link">← Publications</a>
+  <div class="page-tools">
+    <a href={withBase('/publications')} class="back-link">← Publications</a>
+    <div class="page-tools__actions">
+      <ThemeToggle />
+    </div>
+  </div>
 
   <article class="publication-detail">
     <header class="pub-detail-header">

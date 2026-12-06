@@ -1,5 +1,12 @@
 ---
 import { SITE } from '../lib/site';
+import { DEFAULT_LANG, UI, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
 
 const repo = import.meta.env.PUBLIC_GISCUS_REPO || SITE.repo;
 const repoId = import.meta.env.PUBLIC_GISCUS_REPO_ID || SITE.repoId;
@@ -11,24 +18,54 @@ const enabled =
 ---
 
 {enabled && repo && repoId && category && categoryId && (
-  <section class="comments-section" aria-label="Discussion">
-    <h2>Discussion</h2>
-    <script
-      is:inline
-      src="https://giscus.app/client.js"
+  <section class="comments-section" aria-label={UI[lang].discussion}>
+    <h2>{UI[lang].discussion}</h2>
+    <div
+      class="giscus-host"
       data-repo={repo}
       data-repo-id={repoId}
       data-category={category}
       data-category-id={categoryId}
-      data-mapping="pathname"
-      data-strict="0"
-      data-reactions-enabled="1"
-      data-emit-metadata="0"
-      data-input-position="bottom"
-      data-theme="light"
-      data-lang="en"
-      crossorigin="anonymous"
-      async
-    ></script>
+      data-lang={lang}
+    ></div>
+    <!-- The Giscus script is created here so that it starts in the page's
+         current theme; the theme toggle then updates the embed in place. -->
+    <script is:inline>
+      (function () {
+        var host = document.querySelector('.giscus-host');
+        if (!host) return;
+        var theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        var script = document.createElement('script');
+        script.src = 'https://giscus.app/client.js';
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        var attributes = {
+          'data-repo': host.dataset.repo,
+          'data-repo-id': host.dataset.repoId,
+          'data-category': host.dataset.category,
+          'data-category-id': host.dataset.categoryId,
+          'data-mapping': 'pathname',
+          'data-strict': '0',
+          'data-reactions-enabled': '1',
+          'data-emit-metadata': '0',
+          'data-input-position': 'bottom',
+          'data-theme': theme,
+          'data-lang': host.dataset.lang,
+        };
+        Object.keys(attributes).forEach(function (name) {
+          script.setAttribute(name, attributes[name]);
+        });
+        host.appendChild(script);
+
+        window.addEventListener('themechange', function (event) {
+          var frame = document.querySelector('iframe.giscus-frame');
+          if (!frame || !frame.contentWindow) return;
+          frame.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: event.detail.theme } } },
+            'https://giscus.app',
+          );
+        });
+      })();
+    </script>
   </section>
 )}

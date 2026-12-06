@@ -107,6 +107,17 @@ tags: ["Grokking", "Generalization"]
 abstract: "Short summary for page metadata."
 ---
 
+### Translations
+
+A post can exist in several languages. The English version is the file itself; a translation goes in a folder named after its language, with the same file name:
+
+```text
+src/content/blog/bitter-lesson-bodybuilding.md      -> /blog/bitter-lesson-bodybuilding/
+src/content/blog/fr/bitter-lesson-bodybuilding.md   -> /blog/fr/bitter-lesson-bodybuilding/
+```
+
+The blog index lists only the English versions, with an `EN · FR` mark when a translation exists. The page of a post shows an `EN | FR` switch next to the back link when it has translations, sets `<html lang>` and the `hreflang` links, and formats the date in that language. The languages, and the few interface strings per language, are declared in `src/lib/i18n.ts`.
+
 ## Abstract
 
 The full abstract goes here. Markdown emphasis and math, such as $x^2$, are supported.
@@ -158,6 +169,10 @@ src/pages/demos/modular-addition.astro
 ```
 
 It is a self-contained vanilla JavaScript demo. Future demos can follow the same pattern, or use a framework island only when the interaction becomes large enough to justify it.
+
+## Dark Mode
+
+The theme toggle (`src/components/ThemeToggle.astro`, in the nav bar and above each post or publication) sets `data-theme="light"` or `"dark"` on `<html>` and saves the choice in `localStorage` under `theme`. Without a saved choice, an inline script in `BaseLayout.astro` follows the system preference before the first paint. Colours live in custom properties in `src/styles/global.css`: `:root` holds the light values and `:root[data-theme='dark']` the dark ones, so a new colour should be added as a variable in both blocks rather than hard-coded. Figures keep their white background in both themes.
 
 ## Giscus Comments
 

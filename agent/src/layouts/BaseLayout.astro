@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import FigureDock from '../components/FigureDock.astro';
 import FigureSteps from '../components/FigureSteps.astro';
 import { SITE, withBase } from '../lib/site';
+import { DEFAULT_LANG, UI, type Lang } from '../lib/i18n';
 import '../styles/global.css';
 
 interface Props {
@@ -12,17 +13,31 @@ interface Props {
   wide?: boolean;
   /** Leave out the site nav bar, as on the page of a single post, tutorial, publication or talk. */
   hideNav?: boolean;
+  /** The language of the page's content. */
+  lang?: Lang;
+  /** The languages this page exists in, itself included, for the hreflang links. */
+  alternates?: { lang: Lang; href: string }[];
 }
 
-const { title, description = SITE.description, wide = false, hideNav = false } = Astro.props;
+const {
+  title,
+  description = SITE.description,
+  wide = false,
+  hideNav = false,
+  lang = DEFAULT_LANG,
+  alternates = [],
+} = Astro.props;
 const pageTitle = title === 'Home' ? SITE.title : `${title} - ${SITE.shortName}`;
+const absolute = (href: string) => new URL(href, SITE.url).toString();
+const defaultAlternate = alternates.find(item => item.lang === DEFAULT_LANG) ?? alternates[0];
 ---
 
 <!DOCTYPE html>
-<html lang="en" class={hideNav ? 'no-site-nav' : undefined}>
+<html lang={lang} class={hideNav ? 'no-site-nav' : undefined}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="description" content={description} />
   <meta name="author" content={SITE.name} />
 
@@ -33,6 +48,32 @@ const pageTitle = title === 'Home' ? SITE.title : `${title} - ${SITE.shortName}`
 
   <title>{pageTitle}</title>
 
+  <!-- Apply the saved theme, or the system one, before the first paint. The
+       toggle (components/ThemeToggle.astro) changes it and saves the choice. -->
+  <script is:inline>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme =
+          saved === 'dark' || saved === 'light'
+            ? saved
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (error) {
+        /* Without storage the page keeps the light theme. */
+      }
+    })();
+  </script>
+
+  {alternates.length > 1 && alternates.map(item => (
+    <link rel="alternate" hreflang={item.lang} href={absolute(item.href)} />
+  ))}
+  {alternates.length > 1 && defaultAlternate && (
+    <link rel="alternate" hreflang="x-default" href={absolute(defaultAlternate.href)} />
+  )}
+
   <!-- KaTeX -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
 
@@ -40,7 +81,7 @@ const pageTitle = title === 'Home' ? SITE.title : `${title} - ${SITE.shortName}`
   <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to content</a>
+  <a href="#main-content" class="skip-link">{UI[lang].skipToContent}</a>
   {!hideNav && <NavBar />}
   <main id="main-content" tabindex="-1" class={wide ? 'wide' : ''}>
     <slot />

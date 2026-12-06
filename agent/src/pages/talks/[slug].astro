@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ThemeToggle from '../../components/ThemeToggle.astro';
 import { getCollection, render } from 'astro:content';
 import { formatMonthYear, resolveUrl, withBase } from '../../lib/site';
 
@@ -18,7 +19,12 @@ const date = formatMonthYear(talk.data.date);
 ---
 
 <BaseLayout title={talk.data.title} hideNav>
-  <a href={withBase('/talks')} class="back-link">← Talks</a>
+  <div class="page-tools">
+    <a href={withBase('/talks')} class="back-link">← Talks</a>
+    <div class="page-tools__actions">
+      <ThemeToggle />
+    </div>
+  </div>
 
   <article>
     <header class="post-header">

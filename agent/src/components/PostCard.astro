@@ -1,5 +1,6 @@
 ---
 import { formatDate } from '../lib/site';
+import { LANGS, type Lang } from '../lib/i18n';
 
 interface Props {
   href: string;
@@ -7,13 +8,22 @@ interface Props {
   date: string;
   excerpt?: string;
   tags?: string[];
+  /** The languages the post exists in; shown when there are several. */
+  langs?: Lang[];
 }
 
-const { href, title, date, excerpt, tags = [] } = Astro.props;
+const { href, title, date, excerpt, tags = [], langs = [] } = Astro.props;
 ---
 
 <a href={href} class="post-card">
-  <time class="post-card-date" datetime={date}>{formatDate(date)}</time>
+  <div class="post-card-meta">
+    <time class="post-card-date" datetime={date}>{formatDate(date)}</time>
+    {langs.length > 1 && (
+      <span class="post-card-langs" title={langs.map(lang => LANGS[lang].label).join(' / ')}>
+        {langs.map(lang => LANGS[lang].short).join(' · ')}
+      </span>
+    )}
+  </div>
   <h2 class="post-card-title">{title}</h2>
   {excerpt && <div class="post-card-excerpt">{excerpt}</div>}
   {tags.length > 0 && (

@@ -28,9 +28,13 @@ export function resolveUrl(url: string) {
   return withBase(url);
 }
 
-export function formatDate(date: string, options: Intl.DateTimeFormatOptions = {}) {
+export function formatDate(
+  date: string,
+  options: Intl.DateTimeFormatOptions = {},
+  locale = 'en-US',
+) {
   if (/^\d{4}-\d{2}$/.test(date)) {
-    return new Date(`${date}-01T00:00:00Z`).toLocaleDateString('en-US', {
+    return new Date(`${date}-01T00:00:00Z`).toLocaleDateString(locale, {
       year: 'numeric',
       month: 'long',
       timeZone: 'UTC',
@@ -38,7 +42,7 @@ export function formatDate(date: string, options: Intl.DateTimeFormatOptions = {
     });
   }
 
-  return new Date(date).toLocaleDateString('en-US', {
+  return new Date(date).toLocaleDateString(locale, {
     year: 'numeric',
     month: 'long',
     day: 'numeric',

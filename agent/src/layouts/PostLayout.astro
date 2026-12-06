@@ -1,7 +1,10 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Giscus from '../components/Giscus.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import LanguageSwitch from '../components/LanguageSwitch.astro';
 import { formatDate } from '../lib/site';
+import { DEFAULT_LANG, LANGS, UI, type Lang } from '../lib/i18n';
 
 interface Props {
   title: string;
@@ -10,15 +13,34 @@ interface Props {
   backHref: string;
   backLabel: string;
   description?: string;
+  /** The language of the post. */
+  lang?: Lang;
+  /** The languages the post exists in, itself included; a switch appears when there are several. */
+  translations?: { lang: Lang; href: string }[];
 }
 
-const { title, date, tags = [], backHref, backLabel, description } = Astro.props;
+const {
+  title,
+  date,
+  tags = [],
+  backHref,
+  backLabel,
+  description,
+  lang = DEFAULT_LANG,
+  translations = [],
+} = Astro.props;
 
-const formattedDate = formatDate(date);
+const formattedDate = formatDate(date, {}, LANGS[lang].locale);
 ---
 
-<BaseLayout title={title} description={description ?? title} hideNav>
-  <a href={backHref} class="back-link">← {backLabel}</a>
+<BaseLayout title={title} description={description ?? title} hideNav lang={lang} alternates={translations}>
+  <div class="page-tools">
+    <a href={backHref} class="back-link">← {backLabel}</a>
+    <div class="page-tools__actions">
+      {translations.length > 1 && <LanguageSwitch current={lang} translations={translations} />}
+      <ThemeToggle labelToDark={UI[lang].toDark} labelToLight={UI[lang].toLight} />
+    </div>
+  </div>
 
   <article>
     <header class="post-header">
@@ -39,7 +61,7 @@ const formattedDate = formatDate(date);
       <slot />
     </div>
 
-    <Giscus />
+    <Giscus lang={lang} />
   </article>
 
   <script>

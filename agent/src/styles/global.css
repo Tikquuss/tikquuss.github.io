@@ -1,6 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
+/* Colours are custom properties: the light values here, the dark ones in the
+   [data-theme='dark'] block below. A new colour goes in both blocks. */
 :root {
+  color-scheme: light;
   --bg: #f8f7f4;
   --surface: #ffffff;
   --surface-soft: #edf2ef;
@@ -16,6 +19,59 @@
   --gold-soft: #f4eadc;
   --code-bg: #19211f;
   --code-text: #edf3ef;
+  --code-inline-bg: #e9ede7;
+  --selection: #dbe8dd;
+  --nav-bg: rgba(248, 247, 244, 0.96);
+  /* Teal tints, from the lightest wash to the strongest, with matching borders. */
+  --tint-1: #f2f7f5;
+  --tint-2: #edf6f3;
+  --tint-3: #e6f2ee;
+  --tint-4: #dfeee9;
+  --tint-border-soft: #d8e4df;
+  --tint-border: #9fcabd;
+  --tint-line: #6f9e92;
+  --tint-hover: rgba(84, 151, 136, 0.12);
+  /* Floating panels: popovers, the figure dock, disclosures. */
+  --panel-bg: #fffefb;
+  --panel-border: #cbd8d2;
+  --panel-shadow: 0 18px 48px rgba(29, 48, 41, 0.16), 0 3px 10px rgba(29, 48, 41, 0.08);
+  --sheet-shadow: 0 -12px 40px rgba(29, 48, 41, 0.18);
+  --disclosure-shadow: 0 6px 20px rgba(29, 48, 41, 0.06);
+  /* Inline marks and table phases, by hue. */
+  --mark-gold-border: #e5c79d;
+  --mark-gold-bg: #f7ead7;
+  --mark-gold-ink: #70430f;
+  --mark-gold-row: rgba(247, 234, 215, 0.28);
+  --mark-rose-border: #e6bbc0;
+  --mark-rose-bg: #f7e4e6;
+  --mark-rose-ink: #833841;
+  --mark-rose-row: rgba(247, 228, 230, 0.28);
+  --mark-teal-border: #a9d0c4;
+  --mark-teal-bg: #dfeee9;
+  --mark-teal-ink: #155e52;
+  --mark-teal-row: rgba(223, 238, 233, 0.36);
+  --mark-warning-border: #e1b4aa;
+  --mark-warning-bg: #f7e5e1;
+  --mark-warning-ink: #7a3129;
+  /* Kickers and the callouts that carry them, by hue. */
+  --kicker-teal-border: #9fcabd;
+  --kicker-teal-bg: #dceee8;
+  --kicker-teal-ink: #155e52;
+  --kicker-gold-border: #dfc093;
+  --kicker-gold-bg: #f4eadc;
+  --kicker-gold-ink: #70430f;
+  --kicker-violet-border: #cbb9da;
+  --kicker-violet-bg: #eee7f4;
+  --kicker-violet-ink: #5b3a72;
+  --callout-teal-edge: #287666;
+  --callout-teal-bg: linear-gradient(135deg, #e6f2ee 0%, #f3f7f5 100%);
+  --callout-teal-ring: rgba(36, 104, 91, 0.1);
+  --callout-gold-edge: #a66c27;
+  --callout-gold-bg: linear-gradient(135deg, #f8efe2 0%, #fbf8f2 100%);
+  --callout-gold-ring: rgba(138, 91, 34, 0.1);
+  --callout-violet-edge: #75518f;
+  --callout-violet-bg: linear-gradient(135deg, #f0eaf5 0%, #faf7fc 100%);
+  --callout-violet-ring: rgba(91, 58, 114, 0.1);
   --font-sans: 'Space Grotesk', system-ui, sans-serif;
   --font-serif: 'Source Serif 4', Georgia, serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
@@ -24,6 +80,78 @@
   --nav-height: 76px;
   --max-w: 880px;
   --max-w-wide: 1120px;
+}
+
+/* Dark theme. The toggle (components/ThemeToggle.astro) sets data-theme on
+   <html> and saves the choice; without one, the inline script in BaseLayout
+   follows the system setting. Figures keep their white background. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #121816;
+  --surface: #1a2220;
+  --surface-soft: #222d2a;
+  --ink: #e4ebe7;
+  --muted: #a7b3ad;
+  --subtle: #8c9892;
+  --line: #2a3531;
+  --line-strong: #3c4a45;
+  --accent: #6cbfad;
+  --accent-dark: #9bd9ca;
+  --teal: #6cbfad;
+  --gold: #d7a65a;
+  --gold-soft: #3a2e1a;
+  --code-bg: #0d1311;
+  --code-text: #e3ebe6;
+  --code-inline-bg: #243330;
+  --selection: #2f4a43;
+  --nav-bg: rgba(18, 24, 22, 0.92);
+  --tint-1: #1c2724;
+  --tint-2: #203029;
+  --tint-3: #243a33;
+  --tint-4: #2a463e;
+  --tint-border-soft: #33453f;
+  --tint-border: #3f6d61;
+  --tint-line: #5a9c8c;
+  --tint-hover: rgba(108, 191, 173, 0.16);
+  --panel-bg: #1b2422;
+  --panel-border: #384742;
+  --panel-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 3px 10px rgba(0, 0, 0, 0.35);
+  --sheet-shadow: 0 -12px 40px rgba(0, 0, 0, 0.6);
+  --disclosure-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  --mark-gold-border: #6e4c1f;
+  --mark-gold-bg: #3b2b14;
+  --mark-gold-ink: #f1cf98;
+  --mark-gold-row: rgba(241, 207, 152, 0.08);
+  --mark-rose-border: #74404a;
+  --mark-rose-bg: #3d2328;
+  --mark-rose-ink: #f3b9c2;
+  --mark-rose-row: rgba(243, 185, 194, 0.08);
+  --mark-teal-border: #2f6d60;
+  --mark-teal-bg: #1b3b34;
+  --mark-teal-ink: #a9e2d3;
+  --mark-teal-row: rgba(169, 226, 211, 0.1);
+  --mark-warning-border: #74403a;
+  --mark-warning-bg: #3d2420;
+  --mark-warning-ink: #f3b7ac;
+  --kicker-teal-border: #3f6d61;
+  --kicker-teal-bg: #1e3a33;
+  --kicker-teal-ink: #a9e2d3;
+  --kicker-gold-border: #6e4c1f;
+  --kicker-gold-bg: #3a2e1a;
+  --kicker-gold-ink: #f1cf98;
+  --kicker-violet-border: #5d4a72;
+  --kicker-violet-bg: #2e2538;
+  --kicker-violet-ink: #d6c3ea;
+  --callout-teal-edge: #4fa08f;
+  --callout-teal-bg: linear-gradient(135deg, #1a2825 0%, #1e2a27 100%);
+  --callout-teal-ring: rgba(108, 191, 173, 0.18);
+  --callout-gold-edge: #c08a3e;
+  --callout-gold-bg: linear-gradient(135deg, #2a241a 0%, #1f1d18 100%);
+  --callout-gold-ring: rgba(215, 166, 90, 0.18);
+  --callout-violet-edge: #9d7fbb;
+  --callout-violet-bg: linear-gradient(135deg, #27222e 0%, #1f1c24 100%);
+  --callout-violet-ring: rgba(157, 127, 187, 0.2);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
 }
 
 *, *::before, *::after {
@@ -75,7 +203,7 @@ a:hover {
 }
 
 ::selection {
-  background: #dbe8dd;
+  background: var(--selection);
   color: var(--ink);
 }
 
@@ -148,7 +276,7 @@ main.wide {
   z-index: 100;
   height: var(--nav-height);
   border-bottom: 1px solid var(--line);
-  background: rgba(248, 247, 244, 0.96);
+  background: var(--nav-bg);
   backdrop-filter: blur(14px);
   display: flex;
   align-items: center;
@@ -1048,6 +1176,126 @@ main.wide {
   color: var(--accent);
 }
 
+/* The row above a post or publication: the back link, and on the right the
+   language switch (when the post has translations) and the theme toggle. */
+.page-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+}
+
+.page-tools .back-link {
+  margin-bottom: 0;
+}
+
+.page-tools__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+  background: var(--surface);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.lang-switch__option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.4rem;
+  min-height: 32px;
+  border-radius: 999px;
+  padding: 0 0.6rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.lang-switch__option:hover,
+.lang-switch__option:focus-visible {
+  background: var(--surface-soft);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.lang-switch__option.is-current {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.theme-toggle {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.theme-toggle__icon {
+  display: none;
+  width: 18px;
+  height: 18px;
+}
+
+/* The button shows the theme it switches to. */
+:root:not([data-theme='dark']) .theme-toggle__icon--moon,
+:root[data-theme='dark'] .theme-toggle__icon--sun {
+  display: block;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.post-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.post-card-meta .post-card-date {
+  margin-bottom: 0;
+}
+
+.post-card-langs {
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+
+/* A post that names the colour of a figure's line inline (the figure keeps
+   its white background) stays readable on the dark background. */
+:root[data-theme='dark'] .prose [style*='color:#27322f'] {
+  color: var(--ink) !important;
+}
+
 .prose {
   color: var(--ink);
   font-family: var(--font-serif);
@@ -1130,30 +1378,30 @@ main.wide {
 
 .prose .article-mark--gold,
 .prose .grokking-mark--confusion {
-  border-color: #e5c79d;
-  background: #f7ead7;
-  color: #70430f;
+  border-color: var(--mark-gold-border);
+  background: var(--mark-gold-bg);
+  color: var(--mark-gold-ink);
 }
 
 .prose .article-mark--rose,
 .prose .grokking-mark--memorization {
-  border-color: #e6bbc0;
-  background: #f7e4e6;
-  color: #833841;
+  border-color: var(--mark-rose-border);
+  background: var(--mark-rose-bg);
+  color: var(--mark-rose-ink);
 }
 
 .prose .article-mark--teal,
 .prose .grokking-mark--comprehension {
-  border-color: #a9d0c4;
-  background: #dfeee9;
-  color: #155e52;
+  border-color: var(--mark-teal-border);
+  background: var(--mark-teal-bg);
+  color: var(--mark-teal-ink);
 }
 
 .prose .article-mark--warning,
 .prose .grokking-mark--warning {
-  border-color: #e1b4aa;
-  background: #f7e5e1;
-  color: #7a3129;
+  border-color: var(--mark-warning-border);
+  background: var(--mark-warning-bg);
+  color: var(--mark-warning-ink);
 }
 
 .prose .article-kicker,
@@ -1175,62 +1423,62 @@ main.wide {
 
 .prose .article-kicker--definition,
 .prose .grokking-kicker--definition {
-  border-color: #9fcabd;
-  background: #dceee8;
-  color: #155e52;
+  border-color: var(--kicker-teal-border);
+  background: var(--kicker-teal-bg);
+  color: var(--kicker-teal-ink);
 }
 
 .prose .article-kicker--remark,
 .prose .grokking-kicker--remark {
-  border-color: #dfc093;
-  background: var(--gold-soft);
-  color: #70430f;
+  border-color: var(--kicker-gold-border);
+  background: var(--kicker-gold-bg);
+  color: var(--kicker-gold-ink);
 }
 
 .prose .article-kicker--theorem,
 .prose .grokking-kicker--theorem {
-  border-color: #9fcabd;
-  background: #dceee8;
-  color: #155e52;
+  border-color: var(--kicker-teal-border);
+  background: var(--kicker-teal-bg);
+  color: var(--kicker-teal-ink);
 }
 
 .prose .article-kicker--paper,
 .prose .grokking-kicker--paper {
-  border-color: #cbb9da;
-  background: #eee7f4;
-  color: #5b3a72;
+  border-color: var(--kicker-violet-border);
+  background: var(--kicker-violet-bg);
+  color: var(--kicker-violet-ink);
 }
 
 .prose blockquote:has(.article-kicker--definition),
 .prose blockquote:has(.grokking-kicker--definition) {
-  border-left-color: #287666;
-  background: linear-gradient(135deg, #e6f2ee 0%, #f3f7f5 100%);
+  border-left-color: var(--callout-teal-edge);
+  background: var(--callout-teal-bg);
   color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgba(36, 104, 91, 0.1);
+  box-shadow: inset 0 0 0 1px var(--callout-teal-ring);
 }
 
 .prose blockquote:has(.article-kicker--remark),
 .prose blockquote:has(.grokking-kicker--remark) {
-  border-left-color: #a66c27;
-  background: linear-gradient(135deg, #f8efe2 0%, #fbf8f2 100%);
+  border-left-color: var(--callout-gold-edge);
+  background: var(--callout-gold-bg);
   color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgba(138, 91, 34, 0.1);
+  box-shadow: inset 0 0 0 1px var(--callout-gold-ring);
 }
 
 .prose blockquote:has(.article-kicker--theorem),
 .prose blockquote:has(.grokking-kicker--theorem) {
-  border-left-color: #287666;
-  background: linear-gradient(135deg, #e6f2ee 0%, #f3f7f5 100%);
+  border-left-color: var(--callout-teal-edge);
+  background: var(--callout-teal-bg);
   color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgba(36, 104, 91, 0.1);
+  box-shadow: inset 0 0 0 1px var(--callout-teal-ring);
 }
 
 .prose blockquote:has(.article-kicker--paper),
 .prose blockquote:has(.grokking-kicker--paper) {
-  border-left-color: #75518f;
-  background: linear-gradient(135deg, #f0eaf5 0%, #faf7fc 100%);
+  border-left-color: var(--callout-violet-edge);
+  background: var(--callout-violet-bg);
   color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgba(91, 58, 114, 0.1);
+  box-shadow: inset 0 0 0 1px var(--callout-violet-ring);
 }
 
 .prose .explanation-note {
@@ -1239,7 +1487,7 @@ main.wide {
 
 .prose .explanation-trigger {
   border: 0;
-  border-bottom: 1px dotted #6f9e92;
+  border-bottom: 1px dotted var(--tint-line);
   border-radius: 0.2em;
   background: transparent;
   color: var(--accent-dark);
@@ -1255,11 +1503,11 @@ main.wide {
 .prose .explanation-trigger::after {
   content: 'details';
   display: inline-block;
-  border: 1px solid #9fcabd;
+  border: 1px solid var(--tint-border);
   border-radius: 999px;
   margin-left: 0.36em;
   padding: 0.08em 0.42em 0.12em;
-  background: #edf6f3;
+  background: var(--tint-2);
   color: var(--accent-dark);
   font-family: var(--font-sans);
   font-size: 0.58em;
@@ -1272,29 +1520,29 @@ main.wide {
 
 .prose .explanation-trigger:hover {
   border-bottom-color: var(--accent-dark);
-  background: rgba(84, 151, 136, 0.12);
+  background: var(--tint-hover);
   color: var(--accent-dark);
 }
 
 .prose .explanation-trigger:hover::after,
 .prose .explanation-trigger:focus-visible::after {
-  border-color: #6f9e92;
-  background: #dfeee9;
+  border-color: var(--tint-line);
+  background: var(--tint-4);
 }
 
 .prose .explanation-trigger:focus-visible {
   border-radius: 0.25em;
-  background: rgba(84, 151, 136, 0.12);
+  background: var(--tint-hover);
   outline-offset: 3px;
 }
 
 .prose .explanation-note:has(.explanation-popover.is-open) .explanation-trigger {
-  background: rgba(84, 151, 136, 0.12);
+  background: var(--tint-hover);
 }
 
 @supports selector(:popover-open) {
   .prose .explanation-note:has(.explanation-popover:popover-open) .explanation-trigger {
-    background: rgba(84, 151, 136, 0.12);
+    background: var(--tint-hover);
   }
 }
 
@@ -1305,14 +1553,12 @@ main.wide {
   max-width: calc(100vw - 1.5rem);
   max-height: calc(100dvh - 1.5rem);
   overflow: auto;
-  border: 1px solid #cbd8d2;
+  border: 1px solid var(--panel-border);
   border-radius: 12px;
   margin: 0;
   padding: 0.95rem 1.15rem 1.05rem;
-  background: #fffefb;
-  box-shadow:
-    0 18px 48px rgba(29, 48, 41, 0.16),
-    0 3px 10px rgba(29, 48, 41, 0.08);
+  background: var(--panel-bg);
+  box-shadow: var(--panel-shadow);
   color: var(--ink);
   font-family: var(--font-serif);
   font-size: 1rem;
@@ -1353,7 +1599,7 @@ main.wide {
   gap: 0.75rem;
   margin: 0 -1.15rem 0.38rem;
   padding: 0.6rem 0.6rem 0.3rem 1.15rem;
-  background: #fffefb;
+  background: var(--panel-bg);
 }
 
 .explanation-popover__label {
@@ -1373,10 +1619,10 @@ main.wide {
   justify-content: center;
   width: 2rem;
   height: 2rem;
-  border: 1px solid #cbd8d2;
+  border: 1px solid var(--panel-border);
   border-radius: 999px;
   padding: 0;
-  background: #f2f7f5;
+  background: var(--tint-1);
   color: var(--accent-dark);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -1386,8 +1632,8 @@ main.wide {
 
 .explanation-popover__close:hover,
 .explanation-popover__close:focus-visible {
-  border-color: #6f9e92;
-  background: #dfeee9;
+  border-color: var(--tint-line);
+  background: var(--tint-4);
 }
 
 /* On phones, the popover is a sheet along the bottom of the screen: the page
@@ -1400,7 +1646,7 @@ main.wide {
   border-bottom: 0;
   border-radius: 16px 16px 0 0;
   padding-bottom: calc(1.05rem + env(safe-area-inset-bottom));
-  box-shadow: 0 -12px 40px rgba(29, 48, 41, 0.18);
+  box-shadow: var(--sheet-shadow);
   overscroll-behavior: contain;
 }
 
@@ -1429,9 +1675,9 @@ main.wide {
   overflow-x: auto;
   margin: 0.72rem 0;
   padding: 0.72rem 0.8rem;
-  border: 1px solid #d8e4df;
+  border: 1px solid var(--tint-border-soft);
   border-radius: 8px;
-  background: #f2f7f5;
+  background: var(--tint-1);
   text-align: center;
 }
 
@@ -1451,10 +1697,10 @@ main.wide {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  border: 1px solid #cbd8d2;
+  border: 1px solid var(--panel-border);
   border-radius: 999px;
   padding: 0.22rem 0.7rem;
-  background: #f2f7f5;
+  background: var(--tint-1);
   color: var(--accent);
   cursor: pointer;
   font-family: var(--font-sans);
@@ -1475,8 +1721,8 @@ main.wide {
 .figure-dock__size[aria-pressed='true'],
 .figure-steps__play:hover,
 .figure-steps__play:focus-visible {
-  border-color: #6f9e92;
-  background: #dfeee9;
+  border-color: var(--tint-line);
+  background: var(--tint-4);
   color: var(--accent-dark);
 }
 
@@ -1487,11 +1733,9 @@ main.wide {
   flex-direction: column;
   overflow: auto;
   overscroll-behavior: contain;
-  border: 1px solid #cbd8d2;
-  background: #fffefb;
-  box-shadow:
-    0 18px 48px rgba(29, 48, 41, 0.16),
-    0 3px 10px rgba(29, 48, 41, 0.08);
+  border: 1px solid var(--panel-border);
+  background: var(--panel-bg);
+  box-shadow: var(--panel-shadow);
   color: var(--ink);
 }
 
@@ -1512,7 +1756,7 @@ body[data-figure-dock='sheet'] .figure-dock {
   border-bottom: 0;
   border-radius: 16px 16px 0 0;
   padding-bottom: env(safe-area-inset-bottom);
-  box-shadow: 0 -12px 40px rgba(29, 48, 41, 0.18);
+  box-shadow: var(--sheet-shadow);
 }
 
 body[data-figure-dock='sheet'] .figure-dock[data-size='large'] {
@@ -1535,7 +1779,7 @@ body[data-figure-dock='side'] .prose .article-figure-wide {
   justify-content: space-between;
   gap: 0.6rem;
   padding: 0.55rem 0.6rem 0.45rem 0.95rem;
-  background: #fffefb;
+  background: var(--panel-bg);
 }
 
 .figure-dock__label {
@@ -1655,11 +1899,11 @@ body[data-figure-dock='sheet'] .figure-dock[data-size='large'] .figure-dock__ima
 
 .prose .article-disclosure {
   overflow: clip;
-  border: 1px solid #cbd8d2;
+  border: 1px solid var(--panel-border);
   border-radius: 12px;
   margin: 1.35rem 0;
-  background: linear-gradient(135deg, #f2f7f5 0%, #fffefb 100%);
-  box-shadow: 0 6px 20px rgba(29, 48, 41, 0.06);
+  background: linear-gradient(135deg, var(--tint-1) 0%, var(--panel-bg) 100%);
+  box-shadow: var(--disclosure-shadow);
 }
 
 .prose .article-disclosure summary {
@@ -1687,15 +1931,15 @@ body[data-figure-dock='sheet'] .figure-dock[data-size='large'] .figure-dock__ima
   width: 1.4rem;
   height: 1.4rem;
   place-items: center;
-  border: 1px solid #9fcabd;
+  border: 1px solid var(--tint-border);
   border-radius: 50%;
-  background: #e6f2ee;
+  background: var(--tint-3);
   font-size: 1rem;
   line-height: 1;
 }
 
 .prose .article-disclosure[open] summary {
-  border-bottom: 1px solid #d8e4df;
+  border-bottom: 1px solid var(--tint-border-soft);
 }
 
 .prose .article-disclosure[open] summary::before {
@@ -1712,7 +1956,7 @@ body[data-figure-dock='sheet'] .figure-dock[data-size='large'] .figure-dock__ima
 
 .prose code {
   border-radius: 5px;
-  background: #e9ede7;
+  background: var(--code-inline-bg);
   color: var(--accent-dark);
   font-family: var(--font-mono);
   font-size: 0.88em;
@@ -1946,33 +2190,33 @@ figure-steps {
 }
 
 .prose .grokking-phase--confusion {
-  border-color: #e5c79d;
-  background: #f7ead7;
-  color: #70430f;
+  border-color: var(--mark-gold-border);
+  background: var(--mark-gold-bg);
+  color: var(--mark-gold-ink);
 }
 
 .prose .grokking-phase--memorization {
-  border-color: #e6bbc0;
-  background: #f7e4e6;
-  color: #833841;
+  border-color: var(--mark-rose-border);
+  background: var(--mark-rose-bg);
+  color: var(--mark-rose-ink);
 }
 
 .prose .grokking-phase--comprehension {
-  border-color: #a9d0c4;
-  background: #dfeee9;
-  color: #155e52;
+  border-color: var(--mark-teal-border);
+  background: var(--mark-teal-bg);
+  color: var(--mark-teal-ink);
 }
 
 .prose tr:has(.grokking-phase--confusion) td {
-  background: rgba(247, 234, 215, 0.28);
+  background: var(--mark-gold-row);
 }
 
 .prose tr:has(.grokking-phase--memorization) td {
-  background: rgba(247, 228, 230, 0.28);
+  background: var(--mark-rose-row);
 }
 
 .prose tr:has(.grokking-phase--comprehension) td {
-  background: rgba(223, 238, 233, 0.36);
+  background: var(--mark-teal-row);
 }
 
 .katex {
@@ -2313,7 +2557,8 @@ figure-steps {
     font-size: 0.92rem;
   }
 
-  .back-link {
+  .back-link,
+  .page-tools {
     margin-bottom: 1.25rem;
   }
 

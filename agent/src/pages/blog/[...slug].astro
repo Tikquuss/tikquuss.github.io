@@ -1,0 +1,40 @@
+---
+import PostLayout from '../../layouts/PostLayout.astro';
+import BibTeXCitation from '../../components/BibTeXCitation.astro';
+import { getCollection, render } from 'astro:content';
+import { withBase } from '../../lib/site';
+import { DEFAULT_LANG, langOf, translationsOf } from '../../lib/i18n';
+
+// The route is a rest parameter because a translation's id holds its language
+// folder: `fr/x` is served at /blog/fr/x/ (see lib/i18n.ts).
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map(post => ({
+    params: { slug: post.id },
+    props: { post, translations: translationsOf(posts, post) },
+  }));
+}
+
+const { post, translations } = Astro.props;
+const { Content } = await render(post);
+const lang = langOf(post.id);
+// Every language cites the default-language version, so that one post has one entry.
+const cited = translations.find(other => langOf(other.id) === DEFAULT_LANG) ?? post;
+---
+
+<PostLayout
+  title={post.data.title}
+  date={post.data.date}
+  tags={post.data.tags}
+  lang={lang}
+  translations={translations.map(other => ({
+    lang: langOf(other.id),
+    href: withBase(`/blog/${other.id}/`),
+  }))}
+  backHref={withBase('/blog')}
+  backLabel="Blog"
+  description={post.data.excerpt}
+>
+  <Content />
+  <BibTeXCitation title={cited.data.title} date={cited.data.date} slug={cited.id} lang={lang} />
+</PostLayout>

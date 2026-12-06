@@ -1,13 +1,15 @@
 ---
 import { SITE, withBase } from '../lib/site';
+import { DEFAULT_LANG, UI, type Lang } from '../lib/i18n';
 
 interface Props {
   title: string;
   date: string;
   slug: string;
+  lang?: Lang;
 }
 
-const { title, date, slug } = Astro.props;
+const { title, date, slug, lang = DEFAULT_LANG } = Astro.props;
 
 const year = date.slice(0, 4);
 const monthIndex = Number(date.slice(5, 7)) - 1;
@@ -47,7 +49,7 @@ const bibtex = `@misc{${citationKey},
 ---
 
 <section class="post-citation" aria-labelledby="cite-this-post">
-  <h2 id="cite-this-post">Cite this post</h2>
-  <p>If you would like to cite this post, you can use the following BibTeX entry:</p>
+  <h2 id="cite-this-post">{UI[lang].citeHeading}</h2>
+  <p>{UI[lang].citeIntro}</p>
   <pre><code>{bibtex}</code></pre>
 </section>

@@ -1,0 +1,25 @@
+---
+/** Links to the other languages a post exists in, the current one marked. */
+import { LANGS, UI, type Lang } from '../lib/i18n';
+
+interface Props {
+  current: Lang;
+  translations: { lang: Lang; href: string }[];
+}
+
+const { current, translations } = Astro.props;
+---
+
+<nav class="lang-switch" aria-label={UI[current].language}>
+  {translations.map(({ lang, href }) =>
+    lang === current ? (
+      <span class="lang-switch__option is-current" aria-current="true" lang={lang} title={LANGS[lang].label}>
+        {LANGS[lang].short}
+      </span>
+    ) : (
+      <a class="lang-switch__option" href={href} hreflang={lang} lang={lang} title={LANGS[lang].label} aria-label={LANGS[lang].label}>
+        {LANGS[lang].short}
+      </a>
+    ),
+  )}
+</nav>
