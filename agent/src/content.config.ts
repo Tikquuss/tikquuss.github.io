@@ -10,6 +10,8 @@ const publications = defineCollection({
     authorContributions: z.object({
       lead: z.array(z.string()).default([]),
       core: z.array(z.string()).default([]),
+      /** Authors who contributed equally: the paper's asterisk. */
+      equal: z.array(z.string()).default([]),
       highlighted: z.array(z.string()).default([]),
     }).optional(),
     venues: z.array(z.string()).min(1),

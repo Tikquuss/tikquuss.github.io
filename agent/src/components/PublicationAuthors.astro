@@ -2,6 +2,8 @@
 interface AuthorContributions {
   lead?: string[];
   core?: string[];
+  /** Authors who contributed equally: the paper's asterisk. */
+  equal?: string[];
   highlighted?: string[];
 }
 
@@ -14,8 +16,15 @@ const { authors, contributions } = Astro.props;
 const names = authors.split(',').map(name => name.trim()).filter(Boolean);
 const leadAuthors = new Set(contributions?.lead ?? []);
 const coreAuthors = new Set(contributions?.core ?? []);
+const equalAuthors = new Set(contributions?.equal ?? []);
 const highlightedAuthors = new Set(contributions?.highlighted ?? []);
-const hasLegend = leadAuthors.size > 0 || coreAuthors.size > 0;
+const hasLegend = leadAuthors.size > 0 || coreAuthors.size > 0 || equalAuthors.size > 0;
+
+// Equal contribution takes the asterisk, as papers print it; a lead marker on
+// the same paper then uses a double dagger instead.
+const equalMarker = '*';
+const leadMarker = equalAuthors.size > 0 ? '‡' : '*';
+const coreMarker = '†';
 
 const isSiteAuthor = (name: string) => {
   const normalizedName = name
@@ -30,8 +39,18 @@ const isSiteAuthor = (name: string) => {
 
 <span class="publication-authors-list">
   {names.map(name => {
-    const marker = leadAuthors.has(name) ? '*' : coreAuthors.has(name) ? '†' : undefined;
-    const markerLabel = leadAuthors.has(name) ? 'lead contribution' : 'core contributor';
+    const marker = equalAuthors.has(name)
+      ? equalMarker
+      : leadAuthors.has(name)
+        ? leadMarker
+        : coreAuthors.has(name)
+          ? coreMarker
+          : undefined;
+    const markerLabel = equalAuthors.has(name)
+      ? 'equal contribution'
+      : leadAuthors.has(name)
+        ? 'lead contribution'
+        : 'core contributor';
 
     return (
       <span class="publication-author">{highlightedAuthors.has(name) || isSiteAuthor(name) ? <strong>{name}</strong> : name}{marker && <sup aria-label={markerLabel}>{marker}</sup>}</span>
@@ -41,7 +60,8 @@ const isSiteAuthor = (name: string) => {
 
 {hasLegend && (
   <span class="author-contribution-legend" aria-label="Author contribution markers">
-    {leadAuthors.size > 0 && <span><sup aria-hidden="true">*</sup> Lead contribution</span>}
-    {coreAuthors.size > 0 && <span><sup aria-hidden="true">†</sup> Core contributors</span>}
+    {equalAuthors.size > 0 && <span><sup aria-hidden="true">{equalMarker}</sup> Equal contribution</span>}
+    {leadAuthors.size > 0 && <span><sup aria-hidden="true">{leadMarker}</sup> Lead contribution</span>}
+    {coreAuthors.size > 0 && <span><sup aria-hidden="true">{coreMarker}</sup> Core contributors</span>}
   </span>
 )}
