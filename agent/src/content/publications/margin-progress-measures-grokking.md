@@ -10,6 +10,7 @@ venues:
 date: "2026-09-29"
 paperUrl: "https://openreview.net/pdf?id=qvFYyLjhPZ"
 tags: ["Grokking", "Generalization", "Margin", "Progress Measures"]
+homepage: false
 abstract: "Grokking is delayed generalization, where a neural network fits its training set long before generalizing to unseen data. We study instance margins as progress measures for this transition."
 ---
 

@@ -6,7 +6,9 @@ import { getCollection } from 'astro:content';
 import { SITE, withBase } from '../lib/site';
 
 const publications = await getCollection('publications');
+// The three most recent papers, except those that opt out with `homepage: false`.
 const sortedPubs = publications
+  .filter(pub => pub.data.homepage)
   .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
   .slice(0, 3);
 

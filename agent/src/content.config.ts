@@ -22,6 +22,8 @@ const publications = defineCollection({
     image: z.string().optional(),
     tags: z.array(z.string()).default([]),
     abstract: z.string().optional(),
+    /** Set to false to keep the paper out of the selected publications on the home page. */
+    homepage: z.boolean().default(true),
   }),
 });
 
