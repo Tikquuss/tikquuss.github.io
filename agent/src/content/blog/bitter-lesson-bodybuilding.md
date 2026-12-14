@@ -10,7 +10,7 @@ tags:
 excerpt: "Four years at the gym taught me the lesson Rich Sutton drew from seventy years of AI research: general methods that leverage time beat clever ones, and by a large margin."
 ---
 
-<p class="article-lede">Rich Sutton's <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html"><em>The Bitter Lesson</em></a> says that in AI, general methods that leverage computation beat methods built on human cleverness, and by a large margin. After four years at the gym, I think the same lesson holds for building a body, with time in the role of computation.</p>
+<p class="article-lede">Rich Sutton's <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html"><em>The Bitter Lesson</em></a> says that in AI, general methods that leverage computation beat methods built on human cleverness, and by a large margin. After a few years at the gym, I think the same lesson holds for building a body, with time in the role of computation.</p>
 
 > <span class="article-kicker article-kicker--paper">AI use disclosure</span> This post was written with the help of AI, Claude Fable 5.1 (Extra high).
 

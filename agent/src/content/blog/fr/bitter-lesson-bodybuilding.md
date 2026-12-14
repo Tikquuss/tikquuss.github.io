@@ -10,7 +10,7 @@ tags:
 excerpt: "Quatre ans de salle de sport m’ont appris la leçon que Rich Sutton a tirée de soixante-dix ans de recherche en IA : les méthodes générales qui tirent parti du temps l’emportent, et de loin, sur les méthodes astucieuses."
 ---
 
-<p class="article-lede">Dans <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html"><em>The Bitter Lesson</em></a> (« la leçon amère »), Rich Sutton explique qu’en IA, les méthodes générales qui tirent parti de la puissance de calcul l’emportent, et de loin, sur celles qui reposent sur l’ingéniosité humaine. Après quatre ans de salle de sport, je crois que la même leçon s’applique au corps : il suffit de remplacer la puissance de calcul par le temps.</p>
+<p class="article-lede">Dans <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html"><em>The Bitter Lesson</em></a> (« la leçon amère »), Rich Sutton explique qu’en IA, les méthodes générales qui tirent parti de la puissance de calcul l’emportent, et de loin, sur celles qui reposent sur l’ingéniosité humaine. Après quelques années de salle de sport, je crois que la même leçon s’applique au corps : il suffit de remplacer la puissance de calcul par le temps.</p>
 
 > <span class="article-kicker article-kicker--paper">Utilisation de l’IA</span> Ce post a été écrit avec l’aide d’une IA, Claude Fable 5.1 (Extra high).
 
