@@ -1,0 +1,19 @@
+---
+import { withBase } from '../lib/site';
+
+// The portrait and its caption, shared by the Home and About pages.
+// `class` sets the size of the photo on each page.
+interface Props {
+  class: string;
+}
+
+const { class: photoClass } = Astro.props;
+---
+
+<figure class="photo-figure">
+  <img class={photoClass} src={withBase('/images/people/pascal.jpg')} alt="Pascal Jr Tikeng Notsawo" />
+  <figcaption>
+    <span>ENSPY courtyard,</span> <span>Melen, Yaoundé,</span> <span>2020 or 2021 (yes, I forgot)</span><br />
+    <span>Photo by Brice Y.</span> <span>Nanda Assobjio</span>
+  </figcaption>
+</figure>
