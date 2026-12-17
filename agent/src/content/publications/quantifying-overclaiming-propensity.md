@@ -13,7 +13,7 @@ authorContributions:
   highlighted:
     - "Pascal Jr Tikeng Notsawo"
 venues:
-  - "Preprint, under review"
+  - "Fifteenth International Conference on Learning Representations (ICLR), 2027"
 date: "2026-09-20"
 paperUrl: "https://arxiv.org/abs/2609.20812"
 image: "/images/publications/overclaiming-overview.png"
